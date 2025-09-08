@@ -1,75 +1,47 @@
-#include <iostream>
-using namespace std;
 
-void solve()
-{
-    int n, m;
-    cin >> n >> m;
+#include <bits/stdc++.h> 
+  
+#define mod (100001)
+#define ll long long
 
-    string x, s;
-    cin >> x >> s;
-    if (n >= m)
-    {
-        for (int i = 0; i <= n - m; i++)
-        {
-            if (x.substr(i, m) == s)
-            {
-                cout << 0 << endl;
-                return;
-            }
-        }
-    }
-    x.append(x);
-    n *= 2;
-    for (int i = 0; i <= n - m; i++)
-    {
-        if (x.substr(i, m) == s)
-        {
+int main() {
+    using namespace std;
 
-            cout << 1 << endl;
-            return;
-        }
-    }
+    ios_base::sync_with_stdio(false); 
+    cin.tie(NULL); 
 
-    int count = 0;
+	int t;
+	cin >> t;
 
-    n /= 2;
-    x = x.substr(0, n);
-    while (n < m)
-    {
-        n *= 2;
-        x.append(x);
-        count++;
-    }
-    for (int i = 0; i <= n - m; i++)
-    {
-        if (x.substr(i, m) == s)
-        {
+	int n, m;
 
-            cout << count << endl;
-            return;
-        }
-    }
-    for (int i = 0; i <= n - m; i++)
-    {
-        if (x.substr(i, m) == s)
-        {
+	int count = 0;
+	int ans[mod] {};
 
-            cout << count << endl;
-            return;
-        }
-    }
+	string s1, s2;
+	for (int i = 0; i < t; i++) {
+		count = 0;
+		cin >> n >> m;
 
-    cout << -1 << endl;
-}
+		cin >> s1 >> s2;
 
-int main()
-{
-    int t;
-    cin >> t;
-    for (int i = 0; i < t; i++)
-    {
-        solve();
-    }
-    return 0;
+		while (s1.find(s2) == string::npos) {
+			s1.append(s1);
+			count++;
+			if (count >= n * m) {
+				count = -1;
+				break;
+			}
+		}
+
+		ans[i] = count;
+	}
+
+	for (int i = 0; i < t; i++) {
+		cout << ans[i];
+		if (i != t - 1)
+			cout << endl;
+	}
+
+	return 0;
 }
